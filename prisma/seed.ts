@@ -59,7 +59,7 @@ async function main() {
       name: "USB-C Hub",
       price: 49.99,
       image:
-        "https://images.unsplash.com/photo-1625895197185-efcec01cffe0?w=800&q=80",
+        "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=800&q=80",
       description:
         "7-in-1 USB-C hub with HDMI 4K, 3× USB-A, SD card, and 100W Power Delivery.",
     },
