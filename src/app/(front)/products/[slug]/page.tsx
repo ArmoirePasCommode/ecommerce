@@ -4,9 +4,12 @@ import { prisma } from "@/lib/prisma";
 import productsJson from "@/catalog/data/products.json";
 import type { Product } from "@/catalog/types/product";
 import AddToCartButton from "@/catalog/components/AddToCartButton";
+import ProductTabs from "@/catalog/components/ProductTabs";
+import { Suspense } from "react";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ tab?: string }>;
 };
 
 export async function generateStaticParams() {
@@ -14,14 +17,23 @@ export async function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
-export default async function ProductPage({ params }: ProductPageProps) {
+export default async function ProductPage({
+  params,
+  searchParams,
+}: ProductPageProps) {
   const { slug } = await params;
-  const dbProduct = await prisma.product.findUnique({ where: { slug } });
+  const { tab } = await searchParams;
 
+  const dbProduct = await prisma.product.findUnique({ where: { slug } });
   if (!dbProduct) notFound();
 
-  const jsonProduct = (productsJson as Product[]).find((p) => p.slug === slug);
+  const jsonProduct = (productsJson as unknown as Product[]).find(
+    (p) => p.slug === slug
+  );
   const specifications = jsonProduct?.specifications ?? {};
+
+  const activeTab =
+    tab === "specifications" ? "specifications" : "description";
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
@@ -45,7 +57,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </p>
           </div>
 
-          <p className="text-gray-600 leading-relaxed">{dbProduct.description}</p>
+          <Suspense fallback={<div className="h-32 animate-pulse bg-gray-100 rounded-lg" />}>
+            <ProductTabs
+              activeTab={activeTab}
+              description={dbProduct.description}
+              specifications={specifications}
+            />
+          </Suspense>
 
           <AddToCartButton
             product={{
