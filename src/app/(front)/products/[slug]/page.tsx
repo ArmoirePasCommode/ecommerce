@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import productsJson from "@/catalog/data/products.json";
 import type { Product } from "@/catalog/types/product";
+import AddToCartButton from "@/catalog/components/AddToCartButton";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -46,9 +47,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
           <p className="text-gray-600 leading-relaxed">{dbProduct.description}</p>
 
-          <button className="w-full rounded-lg bg-gray-900 px-6 py-3 text-white font-medium hover:bg-gray-700 transition-colors">
-            Add to Cart
-          </button>
+          <AddToCartButton
+            product={{
+              id: String(dbProduct.id),
+              slug: dbProduct.slug,
+              name: dbProduct.name,
+              price: dbProduct.price,
+              image: dbProduct.image,
+            }}
+          />
         </div>
       </div>
     </div>

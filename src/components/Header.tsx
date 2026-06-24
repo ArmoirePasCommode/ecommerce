@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CartSummary from "@/components/CartSummary";
 
 export default function Header() {
   return (
@@ -11,20 +12,23 @@ export default function Header() {
           >
             My Supa Store
           </Link>
-          <nav className="flex gap-6">
-            <Link
-              href="/"
-              className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
-            >
-              Home
-            </Link>
-            <Link
-              href="/admin"
-              className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
-            >
-              Admin
-            </Link>
-          </nav>
+          <div className="flex items-center gap-6">
+            <nav className="flex gap-6">
+              <Link
+                href="/"
+                className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
+              >
+                Home
+              </Link>
+              <Link
+                href="/admin"
+                className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
+              >
+                Admin
+              </Link>
+            </nav>
+            <CartSummary />
+          </div>
         </div>
       </div>
     </header>
