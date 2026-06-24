@@ -38,7 +38,7 @@ export default async function ProductPage({
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-        <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-100">
+        <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-100" style={{ position: "relative" }}>
           <Image
             src={dbProduct.image}
             alt={dbProduct.name}
