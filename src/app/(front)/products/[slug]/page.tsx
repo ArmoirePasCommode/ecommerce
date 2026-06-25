@@ -4,12 +4,10 @@ import { prisma } from "@/lib/prisma";
 import productsJson from "@/catalog/data/products.json";
 import type { Product } from "@/catalog/types/product";
 import AddToCartButton from "@/catalog/components/AddToCartButton";
-import ProductTabs from "@/catalog/components/ProductTabs";
-import { Suspense } from "react";
+import ProductTabsClient from "@/catalog/components/ProductTabsClient";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ tab?: string }>;
 };
 
 export async function generateStaticParams() {
@@ -17,12 +15,8 @@ export async function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
-export default async function ProductPage({
-  params,
-  searchParams,
-}: ProductPageProps) {
+export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const { tab } = await searchParams;
 
   const dbProduct = await prisma.product.findUnique({ where: { slug } });
   if (!dbProduct) notFound();
@@ -32,13 +26,13 @@ export default async function ProductPage({
   );
   const specifications = jsonProduct?.specifications ?? {};
 
-  const activeTab =
-    tab === "specifications" ? "specifications" : "description";
-
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-        <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-100" style={{ position: "relative" }}>
+        <div
+          className="relative aspect-square rounded-xl overflow-hidden bg-gray-100"
+          style={{ position: "relative" }}
+        >
           <Image
             src={dbProduct.image}
             alt={dbProduct.name}
@@ -51,19 +45,18 @@ export default async function ProductPage({
 
         <div className="flex flex-col gap-6">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">{dbProduct.name}</h1>
+            <h1 className="text-3xl font-bold text-gray-900">
+              {dbProduct.name}
+            </h1>
             <p className="mt-2 text-2xl font-semibold text-gray-900">
               ${dbProduct.price.toFixed(2)}
             </p>
           </div>
 
-          <Suspense fallback={<div className="h-32 animate-pulse bg-gray-100 rounded-lg" />}>
-            <ProductTabs
-              activeTab={activeTab}
-              description={dbProduct.description}
-              specifications={specifications}
-            />
-          </Suspense>
+          <ProductTabsClient
+            description={dbProduct.description}
+            specifications={specifications}
+          />
 
           <AddToCartButton
             product={{

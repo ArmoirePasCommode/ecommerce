@@ -5,19 +5,19 @@ import { useRouter, usePathname, useSearchParams } from "next/navigation";
 type Tab = "description" | "specifications";
 
 type ProductTabsProps = {
-  activeTab: Tab;
   description: string;
   specifications: Record<string, string>;
 };
 
 export default function ProductTabs({
-  activeTab,
   description,
   specifications,
 }: ProductTabsProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const activeTab: Tab =
+    searchParams.get("tab") === "specifications" ? "specifications" : "description";
 
   function setTab(tab: Tab) {
     const params = new URLSearchParams(searchParams.toString());
