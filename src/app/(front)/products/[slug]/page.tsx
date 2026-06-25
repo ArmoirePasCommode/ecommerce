@@ -6,7 +6,7 @@ import type { Product } from "@/catalog/types/product";
 import AddToCartButton from "@/catalog/components/AddToCartButton";
 import ProductTabsClient from "@/catalog/components/ProductTabsClient";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
