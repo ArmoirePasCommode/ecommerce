@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import ProductCard from "@/catalog/components/ProductCard";
+import SponsoredProducts from "@/catalog/components/SponsoredProducts";
 import { prisma } from "@/lib/prisma";
 import type { Product } from "@/catalog/types/product";
 
@@ -25,6 +27,14 @@ export default async function HomePage() {
           <ProductCard key={product.id} product={product} />
         ))}
       </div>
+
+      <Suspense
+        fallback={
+          <div className="mt-16 h-64 animate-pulse bg-gray-100 rounded-xl" />
+        }
+      >
+        <SponsoredProducts />
+      </Suspense>
     </div>
   );
 }
