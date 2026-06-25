@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { gql } from "@/lib/graphql";
 import type { ProductsQueryResult, SponsoredProduct } from "@/catalog/types/sponsored";
+import RefreshSponsored from "@/catalog/components/RefreshSponsored";
 
 const SPONSORED_PRODUCTS_QUERY = `
   query SponsoredProducts($first: Int!) {
@@ -31,9 +32,11 @@ const SPONSORED_PRODUCTS_QUERY = `
 `;
 
 async function fetchSponsoredProducts(): Promise<SponsoredProduct[]> {
-  const data = await gql<ProductsQueryResult>(SPONSORED_PRODUCTS_QUERY, {
-    first: 6,
-  });
+  const data = await gql<ProductsQueryResult>(
+    SPONSORED_PRODUCTS_QUERY,
+    { first: 6 },
+    { tags: ["sponsored"], revalidate: 3600 }
+  );
 
   return data.products.edges.map(({ node }) => ({
     id: node.id,
@@ -52,9 +55,12 @@ export default async function SponsoredProducts() {
 
   return (
     <section className="mt-16">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">
-        Sponsored Products
-      </h2>
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-2xl font-bold text-gray-900">
+          Sponsored Products
+        </h2>
+        <RefreshSponsored />
+      </div>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (
           <Link

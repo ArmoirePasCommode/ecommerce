@@ -1,17 +1,26 @@
 const GRAPHQL_ENDPOINT = "http://graphqlstore.julienfroidefond.com/graphql";
 
+export type GqlOptions = {
+  tags?: string[];
+  revalidate?: number | false;
+};
+
 export async function gql<T>(
   query: string,
   variables?: Record<string, unknown>,
-  options?: RequestInit
+  { tags, revalidate = 3600 }: GqlOptions = {}
 ): Promise<T> {
   const start = performance.now();
+
+  const nextOptions: { tags?: string[]; revalidate?: number } = {};
+  if (tags) nextOptions.tags = tags;
+  if (revalidate !== false) nextOptions.revalidate = revalidate;
 
   const res = await fetch(GRAPHQL_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ query, variables }),
-    ...options,
+    next: nextOptions,
   });
 
   console.log(
