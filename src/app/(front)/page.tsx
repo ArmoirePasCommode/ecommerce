@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import ProductCard from "@/catalog/components/ProductCard";
 import SponsoredProducts from "@/catalog/components/SponsoredProducts";
+import PrimesStats from "@/components/PrimesStats";
 import { prisma } from "@/lib/prisma";
 import type { Product } from "@/catalog/types/product";
 
@@ -35,6 +36,8 @@ export default async function HomePage() {
       >
         <SponsoredProducts />
       </Suspense>
+
+      <PrimesStats />
     </div>
   );
 }
