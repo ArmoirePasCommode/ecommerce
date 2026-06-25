@@ -1,3 +1,5 @@
+"use cache";
+
 export default function Footer() {
   return (
     <footer className="border-t border-gray-200 bg-white mt-auto">

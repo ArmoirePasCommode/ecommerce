@@ -1,3 +1,6 @@
+"use cache";
+
+import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import ProductCard from "@/catalog/components/ProductCard";
 import type { Product } from "@/catalog/types/product";
@@ -11,6 +14,8 @@ type SimilarProductsProps = {
 };
 
 export default async function SimilarProducts({ slug }: SimilarProductsProps) {
+  // Prisma is not auto-detected as a dynamic source — signal it explicitly
+  await connection();
   await delay(2000);
 
   const product = await prisma.product.findUnique({ where: { slug } });
