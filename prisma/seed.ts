@@ -74,6 +74,31 @@ async function main() {
   }
 
   console.log("Seeded", products.length, "products.");
+
+  // Seed similar product relations (bidirectional)
+  const similarPairs: [string, string][] = [
+    ["wireless-headphones", "portable-speaker"],
+    ["wireless-headphones", "smart-watch"],
+    ["mechanical-keyboard", "usb-c-hub"],
+    ["mechanical-keyboard", "laptop-stand"],
+    ["smart-watch", "wireless-headphones"],
+    ["portable-speaker", "wireless-headphones"],
+    ["laptop-stand", "usb-c-hub"],
+    ["usb-c-hub", "laptop-stand"],
+  ];
+
+  for (const [fromSlug, toSlug] of similarPairs) {
+    const from = await prisma.product.findUnique({ where: { slug: fromSlug } });
+    const to = await prisma.product.findUnique({ where: { slug: toSlug } });
+    if (!from || !to) continue;
+    await prisma.similarProduct.upsert({
+      where: { productId_similarId: { productId: from.id, similarId: to.id } },
+      update: {},
+      create: { productId: from.id, similarId: to.id },
+    });
+  }
+
+  console.log("Seeded similar product relations.");
 }
 
 main()

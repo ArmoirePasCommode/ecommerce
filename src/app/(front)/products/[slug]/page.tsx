@@ -5,6 +5,7 @@ import productsJson from "@/catalog/data/products.json";
 import type { Product } from "@/catalog/types/product";
 import AddToCartButton from "@/catalog/components/AddToCartButton";
 import ProductTabsClient from "@/catalog/components/ProductTabsClient";
+import SimilarProducts from "@/catalog/components/SimilarProducts";
 
 export const dynamic = "force-dynamic";
 
@@ -71,6 +72,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           />
         </div>
       </div>
+      <SimilarProducts slug={slug} />
     </div>
   );
 }

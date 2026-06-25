@@ -1,9 +1,25 @@
-"use client";
+import { cookies } from "next/headers";
+import type { CartItem } from "@/app/api/cart/route";
 
-import { useCart } from "@/catalog/context/CartContext";
+function parseCart(raw: string | undefined): CartItem[] {
+  if (!raw) return [];
+  try {
+    return JSON.parse(raw) as CartItem[];
+  } catch {
+    return [];
+  }
+}
 
-export default function CartSummary() {
-  const { totalItems, totalPrice } = useCart();
+export default async function CartSummary() {
+  const cookieStore = await cookies();
+  const raw = cookieStore.get("cart")?.value;
+  const cart = parseCart(raw);
+
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const totalPrice = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
 
   return (
     <div className="flex items-center gap-2 text-sm text-gray-700">

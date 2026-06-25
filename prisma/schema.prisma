@@ -21,4 +21,16 @@ model Product {
   description String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  similarProducts SimilarProduct[] @relation("SimilarFrom")
+  similarOf       SimilarProduct[] @relation("SimilarTo")
+}
+
+model SimilarProduct {
+  productId Int
+  similarId Int
+  product   Product @relation("SimilarFrom", fields: [productId], references: [id])
+  similar   Product @relation("SimilarTo", fields: [similarId], references: [id])
+
+  @@id([productId, similarId])
 }

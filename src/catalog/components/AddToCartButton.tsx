@@ -1,6 +1,6 @@
 "use client";
 
-import { useCart } from "@/catalog/context/CartContext";
+import { useRouter } from "next/navigation";
 
 type AddToCartButtonProps = {
   product: {
@@ -13,11 +13,20 @@ type AddToCartButtonProps = {
 };
 
 export default function AddToCartButton({ product }: AddToCartButtonProps) {
-  const { addItem } = useCart();
+  const router = useRouter();
+
+  async function handleAddToCart() {
+    await fetch("/api/cart", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(product),
+    });
+    router.refresh();
+  }
 
   return (
     <button
-      onClick={() => addItem(product)}
+      onClick={handleAddToCart}
       className="w-full rounded-lg bg-gray-900 px-6 py-3 text-white font-medium hover:bg-gray-700 active:scale-95 transition-all"
     >
       Add to Cart
