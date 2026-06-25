@@ -2,11 +2,17 @@ import { prisma } from "@/lib/prisma";
 import ProductCard from "@/catalog/components/ProductCard";
 import type { Product } from "@/catalog/types/product";
 
+// Simulate a slow data source to demonstrate streaming
+const delay = (ms: number) =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
 type SimilarProductsProps = {
   slug: string;
 };
 
 export default async function SimilarProducts({ slug }: SimilarProductsProps) {
+  await delay(2000);
+
   const product = await prisma.product.findUnique({ where: { slug } });
   if (!product) return null;
 
