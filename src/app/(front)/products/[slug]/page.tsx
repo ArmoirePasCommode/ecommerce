@@ -1,12 +1,10 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import productsJson from "@/catalog/data/products.json";
 import type { Product } from "@/catalog/types/product";
 import AddToCartButton from "@/catalog/components/AddToCartButton";
 import ProductTabsClient from "@/catalog/components/ProductTabsClient";
-import SimilarProducts from "@/catalog/components/SimilarProducts";
 
 export const dynamic = "force-dynamic";
 
@@ -73,27 +71,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
           />
         </div>
       </div>
-      <Suspense fallback={<SimilarProductsSkeleton />}>
-        <SimilarProducts slug={slug} />
-      </Suspense>
     </div>
-  );
-}
-
-function SimilarProductsSkeleton() {
-  return (
-    <section className="mt-16">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">
-        Similar Products
-      </h2>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div
-            key={i}
-            className="rounded-xl bg-gray-100 animate-pulse h-64"
-          />
-        ))}
-      </div>
-    </section>
   );
 }
