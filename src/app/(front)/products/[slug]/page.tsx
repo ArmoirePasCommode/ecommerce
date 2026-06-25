@@ -6,6 +6,8 @@ import type { Product } from "@/catalog/types/product";
 import AddToCartButton from "@/catalog/components/AddToCartButton";
 import ProductTabsClient from "@/catalog/components/ProductTabsClient";
 
+export const revalidate = 60;
+
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
 };
