@@ -27,7 +27,7 @@ export async function updateProduct(
   });
 
   if (!parsed.success) {
-    const message = parsed.error.errors.map((e) => e.message).join(", ");
+    const message = parsed.error.issues.map((issue) => issue.message).join(", ");
     return { error: message };
   }
 
@@ -36,7 +36,7 @@ export async function updateProduct(
       where: { id },
       data: parsed.data,
     });
-    revalidateTag("products");
+    revalidateTag("products", "default");
     return { success: true };
   } catch {
     return { error: "Erreur lors de la mise à jour du produit." };
