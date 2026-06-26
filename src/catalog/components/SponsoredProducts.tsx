@@ -3,29 +3,24 @@
 import Link from "next/link";
 import Image from "next/image";
 import { gql } from "@/lib/graphql";
+import { mapSponsoredProducts } from "@/catalog/types/sponsored";
 import type { ProductsQueryResult, SponsoredProduct } from "@/catalog/types/sponsored";
 import RefreshSponsored from "@/catalog/components/RefreshSponsored";
 
 const SPONSORED_PRODUCTS_QUERY = `
   query SponsoredProducts($first: Int!) {
     products(first: $first) {
-      edges {
-        node {
-          id
-          handle
-          title
-          description
-          images(first: 1) {
-            edges {
-              node {
-                url
-              }
-            }
-          }
-          priceRange {
-            minVariantPrice {
-              amount
-            }
+      nodes {
+        id
+        handle
+        title
+        description
+        featuredImage {
+          url
+        }
+        priceRange {
+          minVariantPrice {
+            amount
           }
         }
       }
@@ -40,14 +35,7 @@ async function fetchSponsoredProducts(): Promise<SponsoredProduct[]> {
     { tags: ["sponsored"], revalidate: 3600 }
   );
 
-  return data.products.edges.map(({ node }) => ({
-    id: node.id,
-    handle: node.handle,
-    title: node.title,
-    description: node.description,
-    imageUrl: node.images.edges[0]?.node.url ?? "",
-    price: node.priceRange.minVariantPrice.amount,
-  }));
+  return mapSponsoredProducts(data);
 }
 
 export default async function SponsoredProducts() {

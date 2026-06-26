@@ -1,4 +1,6 @@
-const GRAPHQL_ENDPOINT = "http://graphqlstore.julienfroidefond.com/graphql";
+const GRAPHQL_ENDPOINT =
+  process.env.GRAPHQL_ENDPOINT ??
+  "https://graphqlstore.julienfroidefond.com/api/2024-01/graphql.json";
 
 export type GqlOptions = {
   tags?: string[];

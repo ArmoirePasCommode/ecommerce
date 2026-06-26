@@ -1,7 +1,11 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { gql } from "@/lib/graphql";
-import type { SponsoredProduct, ProductsQueryResult } from "@/catalog/types/sponsored";
+import type {
+  ProductByHandleQueryResult,
+  SponsoredProduct,
+} from "@/catalog/types/sponsored";
+import { mapSponsoredProduct } from "@/catalog/types/sponsored";
 
 type SponsoredProductPageProps = {
   params: Promise<{ handle: string }>;
@@ -9,25 +13,17 @@ type SponsoredProductPageProps = {
 
 const PRODUCT_BY_HANDLE_QUERY = `
   query ProductByHandle($handle: String!) {
-    products(first: 1, query: $handle) {
-      edges {
-        node {
-          id
-          handle
-          title
-          description
-          images(first: 1) {
-            edges {
-              node {
-                url
-              }
-            }
-          }
-          priceRange {
-            minVariantPrice {
-              amount
-            }
-          }
+    productByHandle(handle: $handle) {
+      id
+      handle
+      title
+      description
+      featuredImage {
+        url
+      }
+      priceRange {
+        minVariantPrice {
+          amount
         }
       }
     }
@@ -38,19 +34,10 @@ async function fetchProductByHandle(
   handle: string
 ): Promise<SponsoredProduct | null> {
   try {
-    const data = await gql<ProductsQueryResult>(PRODUCT_BY_HANDLE_QUERY, {
+    const data = await gql<ProductByHandleQueryResult>(PRODUCT_BY_HANDLE_QUERY, {
       handle,
     });
-    const node = data.products.edges[0]?.node;
-    if (!node) return null;
-    return {
-      id: node.id,
-      handle: node.handle,
-      title: node.title,
-      description: node.description,
-      imageUrl: node.images.edges[0]?.node.url ?? "",
-      price: node.priceRange.minVariantPrice.amount,
-    };
+    return mapSponsoredProduct(data.productByHandle);
   } catch {
     return null;
   }
