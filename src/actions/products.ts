@@ -42,3 +42,10 @@ export async function updateProduct(
     return { error: "Erreur lors de la mise à jour du produit." };
   }
 }
+
+export async function testError(
+  _state: ProductUpdateState,
+  _formData: FormData
+): Promise<ProductUpdateState> {
+  return { error: "Ceci est une erreur de test intentionnelle." };
+}
