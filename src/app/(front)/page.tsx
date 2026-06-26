@@ -1,14 +1,19 @@
 import { Suspense } from "react";
+import { unstable_cache } from "next/cache";
 import ProductCard from "@/catalog/components/ProductCard";
 import SponsoredProducts from "@/catalog/components/SponsoredProducts";
 import PrimesStats from "@/components/PrimesStats";
 import { prisma } from "@/lib/prisma";
 import type { Product } from "@/catalog/types/product";
 
+const getProducts = unstable_cache(
+  () => prisma.product.findMany({ orderBy: { createdAt: "asc" } }),
+  ["products"],
+  { tags: ["products"] }
+);
+
 export default async function HomePage() {
-  const dbProducts = await prisma.product.findMany({
-    orderBy: { createdAt: "asc" },
-  });
+  const dbProducts = await getProducts();
 
   const products: Product[] = dbProducts.map((p) => ({
     id: String(p.id),
