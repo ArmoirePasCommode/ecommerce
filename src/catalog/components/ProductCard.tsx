@@ -1,18 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cookies } from "next/headers";
 import type { Product } from "@/catalog/types/product";
+import PrefetchLink from "@/catalog/components/PrefetchLink";
 
 type ProductCardProps = {
   product: Product;
 };
 
-export default function ProductCard({ product }: ProductCardProps) {
-  return (
-    <Link
-      href={`/products/${product.slug}`}
-      className="group block rounded-xl border border-gray-200 bg-white overflow-hidden hover:shadow-md transition-shadow"
-    >
-      <div className="relative aspect-square overflow-hidden bg-gray-100" style={{ position: "relative" }}>
+export default async function ProductCard({ product }: ProductCardProps) {
+  const cookieStore = await cookies();
+  const abVariant = cookieStore.get("ab_variant")?.value;
+
+  const href = `/products/${product.slug}`;
+  const linkClassName =
+    "group block rounded-xl border border-gray-200 bg-white overflow-hidden hover:shadow-md transition-shadow";
+
+  const inner = (
+    <>
+      <div
+        className="relative aspect-square overflow-hidden bg-gray-100"
+        style={{ position: "relative" }}
+      >
         <Image
           src={product.image}
           alt={product.name}
@@ -29,6 +38,20 @@ export default function ProductCard({ product }: ProductCardProps) {
           ${product.price.toFixed(2)}
         </p>
       </div>
+    </>
+  );
+
+  if (abVariant === "B") {
+    return (
+      <PrefetchLink href={href} className={linkClassName}>
+        {inner}
+      </PrefetchLink>
+    );
+  }
+
+  return (
+    <Link href={href} className={linkClassName}>
+      {inner}
     </Link>
   );
 }
