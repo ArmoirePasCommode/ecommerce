@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Dancing_Script } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import WebVitals from "@/components/WebVitals";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,8 +22,23 @@ const dancingScript = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  title: "My Supa Store",
+  title: {
+    default: "My Supa Store",
+    template: "%s | My Supa Store",
+  },
   description: "A Next.js e-commerce application",
+  keywords: ["ecommerce", "store", "products", "shopping"],
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "My Supa Store",
+    description: "A Next.js e-commerce application",
+    type: "website",
+    locale: "en_US",
+    siteName: "My Supa Store",
+  },
 };
 
 export default function RootLayout({
@@ -36,6 +52,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${dancingScript.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <WebVitals />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
