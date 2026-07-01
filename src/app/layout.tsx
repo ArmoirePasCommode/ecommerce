@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono, Dancing_Script } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header, { HeaderFallback } from "@/components/Header";
+import Footer, { FooterFallback } from "@/components/Footer";
 import WebVitals from "@/components/WebVitals";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 
@@ -61,9 +62,13 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <WebVitals />
         <ServiceWorkerRegister />
-        <Header />
+        <Suspense fallback={<HeaderFallback />}>
+          <Header />
+        </Suspense>
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Suspense fallback={<FooterFallback />}>
+          <Footer />
+        </Suspense>
       </body>
     </html>
   );

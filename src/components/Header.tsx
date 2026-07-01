@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import CartSummary from "@/components/CartSummary";
-import SiteNameDisplay from "@/components/SiteNameDisplay";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { auth, signOut } from "@/auth";
 import { getLocale } from "@/i18n/get-locale";
@@ -38,6 +37,22 @@ function getInitials(name: string): string {
     .slice(0, 3);
 }
 
+export function HeaderFallback() {
+  return (
+    <header className="border-b border-gray-200 bg-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-4">
+          <div className="h-8 w-36 animate-pulse rounded bg-gray-100" />
+          <div className="flex items-center gap-4">
+            <div className="h-6 w-16 animate-pulse rounded bg-gray-100" />
+            <CartSummaryFallback />
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+
 export default async function Header() {
   const session = await auth();
   const locale = await getLocale();
@@ -54,7 +69,6 @@ export default async function Header() {
             >
               {t(dictionary, "common", "siteName")}
             </Link>
-            <SiteNameDisplay />
           </div>
           <div className="flex items-center gap-4">
             <LanguageSwitcher currentLocale={locale} />

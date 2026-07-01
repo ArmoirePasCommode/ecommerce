@@ -1,46 +1,32 @@
 import { cookies } from "next/headers";
-import type { CartItem } from "@/app/api/cart/route";
-
-function parseCart(raw: string | undefined): CartItem[] {
-  if (!raw) return [];
-  try {
-    return JSON.parse(raw) as CartItem[];
-  } catch {
-    return [];
-  }
-}
+import { CART_COOKIE_NAME, parseCart } from "@/lib/cart";
+import CartWidget from "@/components/CartWidget";
+import { getLocale } from "@/i18n/get-locale";
+import { getDictionary, t } from "@/i18n/get-dictionary";
 
 export default async function CartSummary() {
   const cookieStore = await cookies();
-  const raw = cookieStore.get("cart")?.value;
-  const cart = parseCart(raw);
-
-  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
+  const cart = parseCart(cookieStore.get(CART_COOKIE_NAME)?.value);
+  const locale = await getLocale();
+  const dictionary = getDictionary(locale);
+  const priceLocale = locale === "fr" ? "fr-FR" : "en-US";
 
   return (
-    <div className="flex items-center gap-2 text-sm text-gray-700">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        className="h-5 w-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={2}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9m-9-4h4"
-        />
-      </svg>
-      <span className="font-medium">{totalItems}</span>
-      {totalItems > 0 && (
-        <span className="text-gray-500">(${totalPrice.toFixed(2)})</span>
-      )}
-    </div>
+    <CartWidget
+      initialItems={cart}
+      priceLocale={priceLocale}
+      labels={{
+        title: t(dictionary, "cart", "title"),
+        empty: t(dictionary, "cart", "empty"),
+        total: t(dictionary, "cart", "total"),
+        checkout: t(dictionary, "cart", "checkout"),
+        checkoutMessage: t(dictionary, "cart", "checkoutMessage"),
+        remove: t(dictionary, "cart", "remove"),
+        close: t(dictionary, "cart", "close"),
+        decrease: t(dictionary, "cart", "decrease"),
+        increase: t(dictionary, "cart", "increase"),
+        openCart: t(dictionary, "cart", "openCart"),
+      }}
+    />
   );
 }

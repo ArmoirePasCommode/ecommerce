@@ -1,0 +1,13 @@
+{
+  "title": "Panier",
+  "empty": "Votre panier est vide. Parcourez nos produits et ajoutez un article.",
+  "total": "Total",
+  "checkout": "Passer commande",
+  "checkoutMessage": "Le paiement n'est pas encore implémenté — boutique de démonstration.",
+  "remove": "Retirer",
+  "close": "Fermer le panier",
+  "decrease": "Diminuer la quantité",
+  "increase": "Augmenter la quantité",
+  "openCart": "Ouvrir le panier",
+  "added": "Ajouté !"
+}

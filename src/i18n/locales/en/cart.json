@@ -1,0 +1,13 @@
+{
+  "title": "Shopping cart",
+  "empty": "Your cart is empty. Browse our products and add something you like.",
+  "total": "Total",
+  "checkout": "Proceed to checkout",
+  "checkoutMessage": "Checkout is not implemented yet — this is a demo store.",
+  "remove": "Remove",
+  "close": "Close cart",
+  "decrease": "Decrease quantity",
+  "increase": "Increase quantity",
+  "openCart": "Open shopping cart",
+  "added": "Added!"
+}

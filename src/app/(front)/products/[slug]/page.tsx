@@ -9,6 +9,8 @@ import AddToCartButton from "@/catalog/components/AddToCartButton";
 import ProductTabsClient from "@/catalog/components/ProductTabsClient";
 import SimilarProducts from "@/catalog/components/SimilarProducts";
 import SponsoredProducts from "@/catalog/components/SponsoredProducts";
+import { getLocale } from "@/i18n/get-locale";
+import { getDictionary, t } from "@/i18n/get-dictionary";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -56,6 +58,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
     (p) => p.slug === slug
   );
   const specifications = jsonProduct?.specifications ?? {};
+  const locale = await getLocale();
+  const dictionary = getDictionary(locale);
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
@@ -97,6 +101,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
               price: dbProduct.price,
               image: dbProduct.image,
             }}
+            label={t(dictionary, "common", "addToCart")}
+            addedLabel={t(dictionary, "cart", "added")}
           />
         </div>
       </div>
