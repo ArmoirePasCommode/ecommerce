@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WebVitals from "@/components/WebVitals";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -39,6 +40,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "My Supa Store",
   },
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Mon super store",
+  },
 };
 
 export default function RootLayout({
@@ -53,6 +60,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <WebVitals />
+        <ServiceWorkerRegister />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
