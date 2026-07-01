@@ -12,7 +12,7 @@
 
 # testing
 /coverage
-/lighthouse-report.html
+/test-results
 
 # next.js
 /.next/
