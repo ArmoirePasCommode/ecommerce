@@ -5,6 +5,8 @@ import SponsoredProducts from "@/catalog/components/SponsoredProducts";
 import PrimesStats from "@/components/PrimesStats";
 import { prisma } from "@/lib/prisma";
 import type { Product } from "@/catalog/types/product";
+import { getLocale } from "@/i18n/get-locale";
+import { getDictionary, t } from "@/i18n/get-dictionary";
 
 const getProducts = unstable_cache(
   () => prisma.product.findMany({ orderBy: { createdAt: "asc" } }),
@@ -13,6 +15,8 @@ const getProducts = unstable_cache(
 );
 
 export default async function HomePage() {
+  const locale = await getLocale();
+  const dictionary = getDictionary(locale);
   const dbProducts = await getProducts();
 
   const products: Product[] = dbProducts.map((p) => ({
@@ -27,7 +31,9 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-      <h1 className="text-3xl font-bold text-gray-900 mb-8">Our Products</h1>
+      <h1 className="text-3xl font-bold text-gray-900 mb-8">
+        {t(dictionary, "common", "productsTitle")}
+      </h1>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />

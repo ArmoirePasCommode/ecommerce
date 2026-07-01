@@ -1,6 +1,28 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { auth } from "@/auth";
+import { isLocale, parseAcceptLanguage } from "@/i18n/config";
+
+function applyLocale(
+  request: NextRequest,
+  response: NextResponse
+): NextResponse {
+  const existingLocale = request.cookies.get("NEXT_LOCALE")?.value;
+
+  if (isLocale(existingLocale)) {
+    return response;
+  }
+
+  const locale = parseAcceptLanguage(request.headers.get("accept-language"));
+  response.cookies.set("NEXT_LOCALE", locale, {
+    path: "/",
+    sameSite: "lax",
+    httpOnly: false,
+    maxAge: 60 * 60 * 24 * 365,
+  });
+
+  return response;
+}
 
 function applyAbTest(
   request: NextRequest,
@@ -37,6 +59,7 @@ export default auth(
   ) => {
     const response = NextResponse.next();
 
+    applyLocale(req, response);
     applyAbTest(req, response);
 
     if (req.nextUrl.pathname.startsWith("/admin")) {
@@ -56,6 +79,6 @@ export default auth(
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|api/auth).*)",
+    "/((?!_next/static|_next/image|favicon.ico|api/auth|sw.js|manifest.json|icons).*)",
   ],
 };

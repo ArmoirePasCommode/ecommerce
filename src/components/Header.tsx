@@ -2,7 +2,10 @@ import { Suspense } from "react";
 import Link from "next/link";
 import CartSummary from "@/components/CartSummary";
 import SiteNameDisplay from "@/components/SiteNameDisplay";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { auth, signOut } from "@/auth";
+import { getLocale } from "@/i18n/get-locale";
+import { getDictionary, t } from "@/i18n/get-dictionary";
 
 function CartSummaryFallback() {
   return (
@@ -37,32 +40,37 @@ function getInitials(name: string): string {
 
 export default async function Header() {
   const session = await auth();
+  const locale = await getLocale();
+  const dictionary = getDictionary(locale);
 
   return (
     <header className="border-b border-gray-200 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="text-2xl font-bold text-gray-900 font-[family-name:var(--font-dancing-script)]"
-          >
-            My Supa Store
-          </Link>
-          <SiteNameDisplay />
-          <div className="flex items-center gap-6">
-            <nav className="flex gap-6">
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="text-2xl font-bold text-gray-900 font-[family-name:var(--font-dancing-script)]"
+            >
+              {t(dictionary, "common", "siteName")}
+            </Link>
+            <SiteNameDisplay />
+          </div>
+          <div className="flex items-center gap-4">
+            <LanguageSwitcher currentLocale={locale} />
+            <nav className="hidden sm:flex gap-6">
               <Link
                 href="/"
                 className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
               >
-                Home
+                {t(dictionary, "nav", "home")}
               </Link>
               {session?.user?.role === "admin" && (
                 <Link
                   href="/admin"
                   className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
                 >
-                  Admin
+                  {t(dictionary, "nav", "admin")}
                 </Link>
               )}
             </nav>
@@ -85,7 +93,7 @@ export default async function Header() {
                     type="submit"
                     className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
                   >
-                    Déconnexion
+                    {t(dictionary, "nav", "logout")}
                   </button>
                 </form>
               </div>
@@ -94,7 +102,7 @@ export default async function Header() {
                 href="/login"
                 className="text-sm font-medium text-indigo-600 hover:text-indigo-500 transition-colors"
               >
-                Connexion
+                {t(dictionary, "nav", "login")}
               </Link>
             )}
 
