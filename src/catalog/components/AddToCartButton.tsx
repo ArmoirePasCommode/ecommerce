@@ -16,6 +16,7 @@ export default function AddToCartButton({ product }: AddToCartButtonProps) {
   const router = useRouter();
 
   async function handleAddToCart() {
+    debugger;
     await fetch("/api/cart", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
