@@ -1,5 +1,3 @@
-"use cache";
-
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import ProductCard from "@/catalog/components/ProductCard";
