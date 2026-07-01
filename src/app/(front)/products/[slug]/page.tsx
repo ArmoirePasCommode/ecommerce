@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
@@ -16,6 +17,33 @@ type ProductPageProps = {
 export async function generateStaticParams() {
   const products = await prisma.product.findMany({ select: { slug: true } });
   return products.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: ProductPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await prisma.product.findUnique({ where: { slug } });
+
+  if (!product) {
+    return { title: "Product Not Found" };
+  }
+
+  return {
+    title: product.name,
+    description: product.description,
+    keywords: [product.name, product.slug, "ecommerce", "product"],
+    robots: {
+      index: true,
+      follow: true,
+    },
+    openGraph: {
+      title: product.name,
+      description: product.description,
+      type: "website",
+      images: [{ url: product.image, alt: product.name }],
+    },
+  };
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
